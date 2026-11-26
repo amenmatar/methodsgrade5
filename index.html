@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر الفهم والمراجعة الذكية | طرائق فصل المواد - الصف الخامس</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --primary: #0f4c5c;
+    --primary-light: #1a6b80;
+    --secondary: #e36414;
+    --accent: #2a9d8f;
+    --bg: #f4f7f8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --pal-red: #ce1126;
+    --pal-green: #007a3d;
+    --pal-black: #111111;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* زخرفة الكوفية الفلسطينية العلوية والسفلية */
+  .keffiyeh-bar {
+    height: 16px;
+    width: 100%;
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(45deg, #111 25%, transparent 25%),
+      linear-gradient(-45deg, #111 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #111 75%),
+      linear-gradient(-45deg, transparent 75%, #111 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    border-top: 3px solid var(--pal-red);
+    border-bottom: 3px solid var(--pal-green);
+  }
+
+  /* الترويسة الرسمية */
+  .official-header {
+    background: linear-gradient(135deg, #ffffff 0%, #eef5f7 100%);
+    border-bottom: 3px solid var(--primary);
+    padding: 16px 20px;
+    position: relative;
+  }
+
+  .header-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .header-right {
+    text-align: right;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+
+  .header-center {
+    text-align: center;
+  }
+
+  .header-center h1 {
+    margin: 4px 0;
+    font-size: 1.45rem;
+    color: var(--primary);
+    font-weight: 900;
+  }
+
+  .header-center .badge {
+    display: inline-block;
+    background: var(--secondary);
+    color: #fff;
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .header-left {
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #334155;
+  }
+
+  .pal-flag {
+    display: inline-flex;
+    width: 34px;
+    height: 22px;
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    vertical-align: middle;
+    margin: 0 6px;
+  }
+  .pal-flag-stripes {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+  .pal-flag-stripes span:nth-child(1) { background: var(--pal-black); flex: 1; }
+  .pal-flag-stripes span:nth-child(2) { background: #ffffff; flex: 1; }
+  .pal-flag-stripes span:nth-child(3) { background: var(--pal-green); flex: 1; }
+  .pal-flag-triangle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+    border-right: 14px solid var(--pal-red);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+  }
+
+  /* شريط بيانات الطالب والتقدم */
+  .student-bar {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .student-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .student-inputs label {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.95rem;
+  }
+
+  .student-inputs input {
+    padding: 7px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.2s;
+  }
+
+  .student-inputs input:focus {
+    border-color: var(--primary);
+  }
+
+  .progress-box {
+    min-width: 240px;
+    flex: 1;
+    max-width: 340px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 5px;
+    color: var(--primary);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    transition: width 0.4s ease;
+  }
+
+  /* أزرار التنقل بين المحطات */
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 145px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 10px rgba(15, 76, 92, 0.25);
+  }
+
+  .tab-section {
+    display: none;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    animation: fadeIn 0.3s ease;
+  }
+
+  .tab-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    color: var(--primary);
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* بطاقات المفاهيم */
+  .methods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .method-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-right: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px;
+    transition: 0.2s;
+  }
+
+  .method-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+  }
+
+  .method-card h3 {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 1.1rem;
+  }
+
+  .prop-tag {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  /* المختبر الافتراضي والمحاكاة */
+  .lab-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .lab-select-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--primary-light);
+    background: #fff;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: center;
+  }
+
+  .lab-select-btn.selected, .lab-select-btn:hover {
+    background: var(--primary-light);
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(26, 107, 128, 0.25);
+  }
+
+  .sim-stage {
+    background: #f1f5f9;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .sim-visual {
+    max-width: 580px;
+    margin: 0 auto 14px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .action-btn {
+    background: var(--secondary);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 5px;
+  }
+
+  .action-btn:hover {
+    background: #c8530d;
+  }
+
+  .action-btn.secondary-btn {
+    background: var(--primary);
+  }
+
+  .action-btn.secondary-btn:hover {
+    background: #093540;
+  }
+
+  .sim-observation {
+    margin-top: 14px;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* بطاقات الأخطاء الشائعة */
+  .misconception-card {
+    border: 1px solid #fecaca;
+    background: #fffafa;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .misconception-card .wrong {
+    color: var(--danger);
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .reveal-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .correction-box {
+    display: none;
+    margin-top: 10px;
+    background: var(--success-bg);
+    color: var(--success);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  /* جداول التمارين واختبر نفسي */
+  table.quiz-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+  }
+
+  table.quiz-table th, table.quiz-table td {
+    border: 1px solid #cbd5e1;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  table.quiz-table th {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  select.table-select {
+    width: 100%;
+    padding: 7px;
+    border-radius: 6px;
+    border: 1.5px solid #94a3b8;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* أسئلة الاختبار الذاتي */
+  .question-item {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .question-item h4 {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+
+  .option-label {
+    display: block;
+    padding: 8px 12px;
+    margin: 6px 0;
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.15s;
+  }
+
+  .option-label:hover {
+    border-color: var(--primary);
+    background: #f0f9ff;
+  }
+
+  .q-feedback {
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: none;
+  }
+
+  /* بطاقة النتيجة والتقدير */
+  .result-card {
+    display: none;
+    margin-top: 20px;
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+    text-align: center;
+  }
+
+  .grade-pill {
+    display: inline-block;
+    font-size: 1.3rem;
+    font-weight: 900;
+    padding: 8px 24px;
+    border-radius: 30px;
+    margin: 10px 0;
+    color: #fff;
+  }
+
+  .footer-links {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 16px;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .whatsapp-btn {
+    background: #16a34a;
+    color: #fff;
+  }
+
+  @media (max-width: 768px) {
+    .header-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .header-right, .header-left {
+      text-align: center;
+    }
+  }
+
+  @media print {
+    .nav-tabs, .action-btn, .reveal-btn, .footer-links {
+      display: none !important;
+    }
+    .tab-section {
+      display: block !important;
+      box-shadow: none;
+      border: 1px solid #999;
+      margin-bottom: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="keffiyeh-bar"></div>
+
+<header class="official-header">
+  <div class="header-grid">
+    <div class="header-right">
+      <div>
+        <span class="pal-flag" title="علم فلسطين">
+          <span class="pal-flag-stripes"><span></span><span></span><span></span></span>
+          <span class="pal-flag-triangle"></span>
+        </span>
+        دولة فلسطين
+      </div>
+      <div>وزارة التربية والتعليم العالي</div>
+      <div>مديرية التربية والتعليم / طوباس</div>
+      <div>مدرسة ذكور طمون الأساسية العليا</div>
+    </div>
+
+    <div class="header-center">
+      <span class="badge">DZTech | MEMORY QUEST LAB</span>
+      <h1>طرائق فصل المواد</h1>
+      <div style="font-weight:700; color:#475569;">الصف الخامس الأساسي • العلوم والحياة • الوحدة الثانية (الدرس الثاني)</div>
+    </div>
+
+    <div class="header-left">
+      <div>المعلم: أ. أمين عبدالرازق أبوطلال</div>
+      <div>الشعبة: ....................</div>
+      <div>التاريخ: <span id="todayDate"></span></div>
+      <div>
+        <span class="pal-flag" title="علم فلسطين">
+          <span class="pal-flag-stripes"><span></span><span></span><span></span></span>
+          <span class="pal-flag-triangle"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- شريط اسم الطالب ومؤشر التقدم -->
+  <div class="student-bar">
+    <div class="student-inputs">
+      <label for="studentName">اسم الطالب الرباعي:</label>
+      <input type="text" id="studentName" placeholder="اكتب اسمك هنا..." oninput="saveProgress()">
+      <label for="studentSection">الشعبة:</label>
+      <input type="text" id="studentSection" style="width:80px;" placeholder="أ / ب" oninput="saveProgress()">
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-label">
+        <span>مؤشر إتقان المحطات</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- أزرار التنقل بين محطات الدرس -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('tab1', this)">1. خريطة الطرائق</button>
+    <button class="tab-btn" onclick="openTab('tab2', this)">2. المختبر الافتراضي الشامل (6 أنشطة)</button>
+    <button class="tab-btn" onclick="openTab('tab3', this)">3. الأخطاء الشائعة</button>
+    <button class="tab-btn" onclick="openTab('tab4', this)">4. نحو فلسطين نظيفة وأختبر نفسي</button>
+    <button class="tab-btn" onclick="openTab('tab5', this)">5. الاختبار الذاتي الشامل</button>
+  </nav>
+
+  <!-- المحطة الأولى: شرح جميع طرائق فصل المواد -->
+  <section id="tab1" class="tab-section active">
+    <h2 class="section-title">🔬 المحطة الأولى: جميع طرائق وأدوات فصل المواد وخصائصها</h2>
+    <p style="font-weight:600; color:#334155;">تحتفظ المواد في المخلوط بخصائصها، لذلك نختار طريقة الفصل المناسبة بناءً على <strong>الخاصية المميزة</strong> لكل مادة:</p>
+
+    <div class="methods-grid">
+      <div class="method-card">
+        <h3>1. الغربال</h3>
+        <span class="prop-tag">الخاصية: اختلاف حجم الدقائق</span>
+        <p>يُستخدم لفصل المواد الصلبة المختلفة في حجم حبيباتها؛ تمر الدقائق الصغيرة من ثقوب الغربال وتبقى الكبيرة فوقه (مثل: <strong>الطحين والنخالة</strong>، أو <strong>الرمل والحصى</strong>).</p>
+      </div>
+
+      <div class="method-card">
+        <h3>2. اليد (الالتقاط باليد)</h3>
+        <span class="prop-tag">الخاصية: اختلاف حجم وشكل ولون الدقائق</span>
+        <p>تُستخدم لفصل المواد الصلبة الكبيرة التي يسهل تمييزها بالعين والتقاطها (مثل: <strong>تنظيف العدس أو الأرز من الحصى والشوائب</strong>).</p>
+      </div>
+
+      <div class="method-card">
+        <h3>3. المغناطيس</h3>
+        <span class="prop-tag">الخاصية: الجذب المغناطيسي</span>
+        <p>يُستخدم لفصل المواد التي تنجذب للمغناطيس عن المواد غير المغناطيسية (مثل: <strong>فصل برادة الحديد عن الرمل أو الكبريت</strong>).</p>
+      </div>
+
+      <div class="method-card">
+        <h3>4. الترويق</h3>
+        <span class="prop-tag">الخاصية: الترسيب (اختلاف الكثافة)</span>
+        <p>ترك المخلوط السائل فترة حتى تترسب الدقائق الصلبة الثقيلة في القاع، ثم سكب السائل الرائق بهدوء (مثل: <strong>فصل الطين أو الرمل المترسب عن الماء</strong>).</p>
+      </div>
+
+      <div class="method-card">
+        <h3>5. الترشيح</h3>
+        <span class="prop-tag">الخاصية: اختلاف حجم الدقائق وعدم الذوبان</span>
+        <p>يمر السائل والمواد الذائبة عبر مسام ورق الترشيح، وتبقى المواد الصلبة غير الذائبة فوقه (مثل: <strong>فصل الرمل أو الطباشير غير الذائب عن الماء</strong>).</p>
+      </div>
+
+      <div class="method-card">
+        <h3>6. التبخير</h3>
+        <span class="prop-tag">الخاصية: التبخر بالحرارة</span>
+        <p>تسخين المحلول ليتبخر السائل وتبقى المادة الصلبة الذائبة في الوعاء (مثل: <strong>استخراج الملح من الماء المالح</strong>).</p>
+      </div>
+
+      <div class="method-card" style="border-right-color: var(--secondary);">
+        <h3>7. التقطير (نشاط 5)</h3>
+        <span class="prop-tag">الخاصية: التبخر ثم التكاثف</span>
+        <p>عملية فصل سائل نقي (ماء مقطر) من محلول يحتوي على مواد ذائبة، وذلك بتبخير السائل ثم تبريده في <strong>المكثّف</strong> ليتكاثف ويتجمع في دورق التجميع (مثل: <strong>الحصول على ماء نقي من ماء مالح</strong>).</p>
+      </div>
+
+      <div class="method-card" style="border-right-color: var(--secondary);">
+        <h3>8. قمع الفصل (نشاط 6)</h3>
+        <span class="prop-tag">الخاصية: سوائل لا يذيب بعضها بعضاً (اختلاف الكثافة)</span>
+        <p>أداة زجاجية ذات صنبور تُستخدم لفصل سائلين غير ممتزجين؛ ينزل السائل الأكثر كثافة أولاً عند فتح الصمام (مثل: <strong>فصل الزيت عن الماء</strong> حيث ينزل الماء أولاً ويبقى الزيت في الأعلى).</p>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; text-align:left;">
+      <button class="action-btn" onclick="markStep('step1'); openTabByIndex(1)">أنهيت الفهم ← انتقل للمختبر الافتراضي الشامل</button>
+    </div>
+  </section>
+
+  <!-- المحطة الثانية: المختبر الافتراضي الشامل (جميع الأنشطة العملية الستة) -->
+  <section id="tab2" class="tab-section">
+    <h2 class="section-title">⚗️ المحطة الثانية: المختبر الافتراضي الشامل (جميع الأنشطة العملية)</h2>
+    <p style="font-weight:600; color:#475569; margin-top:0;">اختر النشاط المخبري من الأزرار الستة أدناه لتنفيذ التجربة افتراضياً ومشاهدة النتائج:</p>
+
+    <div class="lab-controls">
+      <button class="lab-select-btn selected" id="btnSim1" onclick="switchSim(1)">نشاط (1): الغربال والالتقاط باليد</button>
+      <button class="lab-select-btn" id="btnSim2" onclick="switchSim(2)">نشاط (2): الفصل بالمغناطيس</button>
+      <button class="lab-select-btn" id="btnSim3" onclick="switchSim(3)">نشاط (3): الترويق والترشيح</button>
+      <button class="lab-select-btn" id="btnSim4" onclick="switchSim(4)">نشاط (4): التبخير (استخلاص الملح)</button>
+      <button class="lab-select-btn" id="btnSim5" onclick="switchSim(5)">نشاط (5): جهاز التقطير الحديث</button>
+      <button class="lab-select-btn" id="btnSim6" onclick="switchSim(6)">نشاط (6): قمع الفصل (الزيت والماء)</button>
+    </div>
+
+    <!-- نشاط 1: الغربال والالتقاط باليد -->
+    <div id="simBox1" class="sim-stage">
+      <h3 style="color:var(--primary); margin-top:0;">نشاط (1): فصل المخاليط الصلبة بالغربال والالتقاط باليد</h3>
+      <div class="sim-visual">
+        <svg viewBox="0 0 560 240" width="100%" height="220">
+          <!-- الوعاء السفلي -->
+          <rect x="170" y="160" width="220" height="55" rx="8" fill="#f8fafc" stroke="#0f4c5c" stroke-width="3"/>
+          <text x="280" y="232" font-size="12" text-anchor="middle" fill="#0f4c5c" font-weight="bold">وعاء تجميع الدقائق الصغيرة (الطحين / الرمل الناعم)</text>
+
+          <!-- الغربال -->
+          <rect id="sieveFrame" x="155" y="95" width="250" height="35" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+          <line x1="160" y1="130" x2="400" y2="130" stroke="#1e293b" stroke-width="4" stroke-dasharray="6,4"/>
+          <text x="90" y="117" font-size="13" text-anchor="middle" fill="#0f4c5c" font-weight="bold">الغربال</text>
+
+          <!-- حبيبات كبيرة فوق الغربال -->
+          <g id="coarseParticles">
+            <circle cx="200" cy="115" r="7" fill="#b45309"/>
+            <circle cx="235" cy="113" r="8" fill="#92400e"/>
+            <circle cx="275" cy="116" r="7" fill="#b45309"/>
+            <circle cx="315" cy="114" r="8" fill="#92400e"/>
+            <circle cx="355" cy="115" r="7" fill="#b45309"/>
+          </g>
+
+          <!-- دقائق ناعمة (قبل وبعد النخل) -->
+          <g id="fineParticlesTop">
+            <circle cx="215" cy="118" r="3" fill="#eab308"/>
+            <circle cx="255" cy="118" r="3" fill="#eab308"/>
+            <circle cx="295" cy="118" r="3" fill="#eab308"/>
+            <circle cx="335" cy="118" r="3" fill="#eab308"/>
+          </g>
+          <g id="fineParticlesBottom" opacity="0">
+            <polygon points="180,210 380,210 365,185 195,185" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+            <text x="280" y="203" font-size="12" text-anchor="middle" fill="#854d0e" font-weight="bold">دقائق ناعمة مرّت من ثقوب الغربال</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <button class="action-btn" onclick="runSim1(1)">1. هزّ الغربال لفصل الدقائق</button>
+        <button class="action-btn" onclick="runSim1(2)">2. التقاط الشوائب الكبيرة باليد</button>
+        <button class="action-btn secondary-btn" onclick="runSim1(0)">إعادة التجربة</button>
+      </div>
+      <div id="obs1" class="sim-observation">
+        <strong>الملاحظة العلمية:</strong> اضغط على (هزّ الغربال) لملاحظة مرور الدقائق الصغيرة وبقاء الكبيرة فوق الغربال.
+        <div style="margin-top:6px; color:#1e293b; font-weight:600;">
+          • <strong>الخاصية المعتمدة:</strong> اختلاف حجم الدقائق (وفي الالتقاط باليد: اختلاف الحجم والشكل واللون).<br>
+          • <strong>أمثلة:</strong> فصل الطحين عن النخالة، وفصل الحصى عن العدس أو الرمل.
+        </div>
+      </div>
+    </div>
+
+    <!-- نشاط 2: المغناطيس -->
+    <div id="simBox2" class="sim-stage" style="display:none;">
+      <h3 style="color:var(--primary); margin-top:0;">نشاط (2): فصل المواد باستخدام المغناطيس</h3>
+      <div class="sim-visual">
+        <svg viewBox="0 0 560 240" width="100%" height="220">
+          <!-- طبق الرمل وبرادة الحديد -->
+          <path d="M130 165 Q280 140 430 165 L410 215 L150 215 Z" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+          <text x="280" y="232" font-size="12" text-anchor="middle" fill="#92400e" font-weight="bold">طبق يحتوي على رمل وبرادة حديد</text>
+
+          <!-- المغناطيس -->
+          <g id="magnetGroup" transform="translate(0, 0)">
+            <rect x="235" y="25" width="90" height="32" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+            <rect x="280" y="25" width="45" height="32" rx="6" fill="#2563eb"/>
+            <text x="257" y="46" font-size="13" text-anchor="middle" fill="#fff" font-weight="bold">N</text>
+            <text x="302" y="46" font-size="13" text-anchor="middle" fill="#fff" font-weight="bold">S</text>
+          </g>
+
+          <!-- برادة الحديد في الطبق -->
+          <g id="ironInSand">
+            <rect x="210" y="168" width="12" height="4" fill="#1e293b" transform="rotate(20 210 168)"/>
+            <rect x="250" y="162" width="12" height="4" fill="#1e293b" transform="rotate(-15 250 162)"/>
+            <rect x="290" y="164" width="12" height="4" fill="#1e293b" transform="rotate(35 290 164)"/>
+            <rect x="330" y="170" width="12" height="4" fill="#1e293b" transform="rotate(-25 330 170)"/>
+            <rect x="270" y="175" width="12" height="4" fill="#1e293b" transform="rotate(10 270 175)"/>
+          </g>
+
+          <!-- برادة الحديد المنجذبة للمغناطيس -->
+          <g id="ironOnMagnet" opacity="0">
+            <rect x="242" y="59" width="12" height="4" fill="#1e293b" transform="rotate(75 242 59)"/>
+            <rect x="260" y="59" width="12" height="4" fill="#1e293b" transform="rotate(95 260 59)"/>
+            <rect x="278" y="59" width="12" height="4" fill="#1e293b" transform="rotate(85 278 59)"/>
+            <rect x="296" y="59" width="12" height="4" fill="#1e293b" transform="rotate(105 296 59)"/>
+            <rect x="312" y="59" width="12" height="4" fill="#1e293b" transform="rotate(70 312 59)"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <button class="action-btn" onclick="runSim2(1)">1. تقريب المغناطيس من المخلوط</button>
+        <button class="action-btn secondary-btn" onclick="runSim2(0)">إعادة التجربة</button>
+      </div>
+      <div id="obs2" class="sim-observation">
+        <strong>الملاحظة العلمية:</strong> قرّب المغناطيس من مخلوط الرمل وبرادة الحديد لمشاهدة الانجذاب المغناطيسي.
+        <div style="margin-top:6px; color:#1e293b; font-weight:600;">
+          • <strong>الخاصية المعتمدة:</strong> الجذب المغناطيسي (تنجذب برادة الحديد نحو المغناطيس ويبقى الرمل غير المغناطيسي في الطبق).
+        </div>
+      </div>
+    </div>
+
+    <!-- نشاط 3: الترويق والترشيح -->
+    <div id="simBox3" class="sim-stage" style="display:none;">
+      <h3 style="color:var(--primary); margin-top:0;">نشاط (3): فصل المواد الصلبة غير الذائبة عن الماء (الترويق والترشيح)</h3>
+      <div class="sim-visual">
+        <svg viewBox="0 0 580 245" width="100%" height="225">
+          <!-- كأس الترويق (يسار) -->
+          <rect x="55" y="65" width="110" height="130" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+          <rect id="muddyWater" x="58" y="90" width="104" height="102" fill="#a8a29e"/>
+          <rect id="settledMud" x="58" y="172" width="104" height="20" fill="#57534e" opacity="0"/>
+          <text x="110" y="218" font-size="12" text-anchor="middle" fill="#0f4c5c" font-weight="bold">1. الترويق (الترسيب)</text>
+
+          <!-- قمع الترشيح وكأس الرشاحة (يمين) -->
+          <polygon points="340,45 450,45 405,115 385,115" fill="#f8fafc" stroke="#0f4c5c" stroke-width="3"/>
+          <!-- ورق الترشيح -->
+          <polygon points="350,50 440,50 395,110" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4,2"/>
+          <rect x="390" y="115" width="10" height="30" fill="#f8fafc" stroke="#0f4c5c" stroke-width="2"/>
+          <text x="485" y="75" font-size="12" fill="#a16207" font-weight="bold">ورق ترشيح</text>
+
+          <!-- رواسب الرمل فوق ورق الترشيح -->
+          <polygon id="filterResidue" points="372,82 418,82 395,108" fill="#78716c" opacity="0"/>
+
+          <!-- كأس استقبال الماء الرائق -->
+          <rect x="345" y="148" width="100" height="75" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="3"/>
+          <rect id="filtrateWater" x="348" y="182" width="94" height="38" fill="#38bdf8" opacity="0"/>
+          <text x="395" y="238" font-size="12" text-anchor="middle" fill="#0f4c5c" font-weight="bold">2. الترشيح (ماء نقي راشح)</text>
+        </svg>
+      </div>
+      <div>
+        <button class="action-btn" onclick="runSim3(1)">1. تنفيذ الترويق (ترك الطين يترسب)</button>
+        <button class="action-btn" onclick="runSim3(2)">2. تنفيذ الترشيح بورق الترشيح</button>
+        <button class="action-btn secondary-btn" onclick="runSim3(0)">إعادة التجربة</button>
+      </div>
+      <div id="obs3" class="sim-observation">
+        <strong>الملاحظة العلمية:</strong> اختر الترويق أو الترشيح لملاحظة فصل الرمل أو الطين غير الذائب عن الماء.
+        <div style="margin-top:6px; color:#1e293b; font-weight:600;">
+          • <strong>الترويق:</strong> يعتمد على <strong>الترسيب</strong> (تستقر الدقائق الثقيلة في القاع ويبقى الماء الرائق في الأعلى).<br>
+          • <strong>الترشيح:</strong> يعتمد على <strong>اختلاف حجم الدقائق وعدم الذوبان</strong> (يمر الماء من مسام ورق الترشيح وتبقى الدقائق الصلبة فوقه).
+        </div>
+      </div>
+    </div>
+
+    <!-- نشاط 4: التبخير -->
+    <div id="simBox4" class="sim-stage" style="display:none;">
+      <h3 style="color:var(--primary); margin-top:0;">نشاط (4): التبخير (استخلاص الملح من الماء المالح)</h3>
+      <div class="sim-visual">
+        <svg viewBox="0 0 560 240" width="100%" height="220">
+          <!-- الموقد -->
+          <rect x="235" y="200" width="90" height="14" rx="4" fill="#475569"/>
+          <rect x="273" y="170" width="14" height="30" fill="#64748b"/>
+          <path id="evapFlame" d="M280 140 Q294 156 280 170 Q266 156 280 140 Z" fill="#cbd5e1"/>
+
+          <!-- جفنة / كأس التبخير -->
+          <path d="M210 95 Q280 148 350 95 Z" fill="#f8fafc" stroke="#0f4c5c" stroke-width="3"/>
+          <path id="saltWaterPool" d="M222 102 Q280 140 338 102 Z" fill="#38bdf8"/>
+          <path id="saltCrystals" d="M245 114 Q280 132 315 114 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2" opacity="0"/>
+
+          <!-- بخار متصاعد -->
+          <g id="evapSteam" opacity="0">
+            <path d="M250 85 Q240 65 250 45" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M280 80 Q270 60 280 40" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M310 85 Q300 65 310 45" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <text x="280" y="28" font-size="13" text-anchor="middle" fill="#0369a1" font-weight="bold">تصاعد بخار الماء إلى الهواء</text>
+          </g>
+          <text x="280" y="232" font-size="12" text-anchor="middle" fill="#0f4c5c" font-weight="bold">تسخين محلول الماء والملح</text>
+        </svg>
+      </div>
+      <div>
+        <button class="action-btn" onclick="runSim4(1)">1. إشعال الموقد وتبخير الماء</button>
+        <button class="action-btn secondary-btn" onclick="runSim4(0)">إعادة التجربة</button>
+      </div>
+      <div id="obs4" class="sim-observation">
+        <strong>الملاحظة العلمية:</strong> اضغط على (إشعال الموقد) لتسخين المحلول الملحي.
+        <div style="margin-top:6px; color:#1e293b; font-weight:600;">
+          • <strong>الخاصية المعتمدة:</strong> التبخّر بالحرارة (يتحول الماء إلى بخار ويتصاعد، وتبقى بلورات الملح البيضاء في الوعاء).
+        </div>
+      </div>
+    </div>
+
+    <!-- نشاط 5: التقطير -->
+    <div id="simBox5" class="sim-stage" style="display:none;">
+      <h3 style="color:var(--primary); margin-top:0;">نشاط (5): التقطير — من إنبيق جابر بن حيان إلى جهاز التقطير الحديث</h3>
+      <div class="sim-visual">
+        <svg id="distillSvg" viewBox="0 0 620 260" width="100%" height="240">
+          <!-- موقد لهب بنسن -->
+          <rect x="75" y="215" width="70" height="14" rx="4" fill="#475569"/>
+          <rect x="103" y="185" width="14" height="30" fill="#64748b"/>
+          <path id="flameShape" d="M110 155 Q122 172 110 185 Q98 172 110 155 Z" fill="#cbd5e1"/>
+          <text x="110" y="246" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="bold">موقد لهب بنسن</text>
+
+          <!-- دورق التقطير -->
+          <circle cx="110" cy="120" r="36" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+          <rect x="100" y="55" width="20" height="32" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+          <path id="boilingWater" d="M77 125 A34 34 0 0 0 143 125 Z" fill="#38bdf8"/>
+          <text x="42" y="125" font-size="12" fill="#0f4c5c" font-weight="bold">دورق تقطير</text>
+
+          <!-- ميزان حرارة -->
+          <rect x="107" y="20" width="6" height="65" rx="3" fill="#ef4444"/>
+          <text x="110" y="14" font-size="12" text-anchor="middle" fill="#b91c1c" font-weight="bold">ميزان حرارة</text>
+
+          <!-- المكثف -->
+          <line x1="120" y1="70" x2="430" y2="135" stroke="#0284c7" stroke-width="6"/>
+          <rect x="165" y="65" width="220" height="34" rx="10" transform="rotate(11.8 165 65)" fill="rgba(186, 230, 253, 0.55)" stroke="#0369a1" stroke-width="2"/>
+          <text x="275" y="62" font-size="13" text-anchor="middle" fill="#0f4c5c" font-weight="bold">المكثّف (تبريد بالماء البارد)</text>
+          <text x="200" y="128" font-size="11" fill="#0369a1" font-weight="bold">مخرج الماء</text>
+          <text x="355" y="158" font-size="11" fill="#0369a1" font-weight="bold">مدخل الماء البارد</text>
+
+          <!-- بخار وقطرات -->
+          <g id="vaporGroup" opacity="0">
+            <circle cx="110" cy="95" r="4" fill="#94a3b8"/>
+            <circle cx="115" cy="80" r="4" fill="#94a3b8"/>
+            <circle cx="220" cy="91" r="4" fill="#0284c7"/>
+            <circle cx="310" cy="110" r="4" fill="#0284c7"/>
+            <circle cx="430" cy="155" r="4" fill="#0284c7"/>
+            <circle cx="430" cy="175" r="4" fill="#0284c7"/>
+          </g>
+
+          <!-- دورق التجميع -->
+          <polygon points="410,165 450,165 470,225 390,225" fill="#f8fafc" stroke="#0284c7" stroke-width="3"/>
+          <polygon id="distilledWater" points="393,215 467,215 470,225 390,225" fill="#38bdf8" opacity="0"/>
+          <text x="530" y="195" font-size="12" text-anchor="middle" fill="#0f4c5c" font-weight="bold">دورق التجميع</text>
+          <text x="530" y="214" font-size="12" text-anchor="middle" fill="#15803d" font-weight="bold">(الماء المقطر النقي)</text>
+        </svg>
+      </div>
+
+      <div>
+        <button class="action-btn" onclick="runDistillStep(1)">1. إشعال الموقد (التبخر)</button>
+        <button class="action-btn" onclick="runDistillStep(2)">2. تشغيل المكثّف (التكاثف)</button>
+        <button class="action-btn secondary-btn" onclick="runDistillStep(0)">إعادة التجربة</button>
+      </div>
+
+      <div id="distillObs" class="sim-observation">
+        <strong>الملاحظة العلمية:</strong> اضغط على الخطوة (1) لبدء تسخين مخلوط الماء والملح في دورق التقطير.
+        <div style="margin-top:8px; color:#1e293b; font-weight:600;">
+          • <strong>أجزاء الجهاز الرئيسة:</strong> موقد لهب بنسن، دورق التقطير، ميزان الحرارة، المكثّف (مدخل ومخرج الماء البارد)، ودورق التجميع.<br>
+          • <strong>المقارنة:</strong> السائل في دورق التقطير (ماء مالح غير نقي)، بينما السائل المتجمع في دورق التجميع (ماء مقطر نقي خالٍ من الأملاح).<br>
+          • <strong>الاستنتاج:</strong> التقطير هو عملية فصل سائل نقي من محلول عن طريق <strong>التبخر ثم التكاثف</strong> (وتُعد دورة الماء في الطبيعة مثالاً عليه).
+        </div>
+      </div>
+    </div>
+
+    <!-- نشاط 6: قمع الفصل -->
+    <div id="simBox6" class="sim-stage" style="display:none;">
+      <h3 style="color:var(--primary); margin-top:0;">نشاط (6): فصل الزيت عن الماء باستخدام قمع الفصل</h3>
+      <div class="sim-visual">
+        <svg viewBox="0 0 540 260" width="100%" height="240">
+          <!-- الحامل المعدني -->
+          <rect x="130" y="230" width="140" height="12" fill="#475569"/>
+          <rect x="155" y="20" width="10" height="210" fill="#64748b"/>
+          <rect x="165" y="95" width="75" height="8" fill="#64748b"/>
+
+          <!-- قمع الفصل -->
+          <polygon points="220,35 300,35 268,135 252,135" fill="#f8fafc" stroke="#0f4c5c" stroke-width="3"/>
+          <rect x="255" y="135" width="10" height="45" fill="#f8fafc" stroke="#0f4c5c" stroke-width="2"/>
+
+          <!-- طبقة الزيت (الأعلى) -->
+          <polygon id="oilLayer" points="225,50 295,50 285,82 235,82" fill="#facc15"/>
+          <text id="oilLabel" x="355" y="70" font-size="13" fill="#a16207" font-weight="bold">زيت زيتون (أقل كثافة - يطفو)</text>
+
+          <!-- طبقة الماء (الأسفل) -->
+          <polygon id="waterLayer" points="235,82 285,82 268,134 252,134" fill="#38bdf8"/>
+          <text id="waterLabel" x="355" y="112" font-size="13" fill="#0369a1" font-weight="bold">ماء (أكبر كثافة - ينزل أولاً)</text>
+
+          <!-- الصمام -->
+          <rect id="valveKnob" x="245" y="150" width="30" height="8" rx="3" fill="#e36414"/>
+          <text x="335" y="158" font-size="12" fill="#c2410c" font-weight="bold">صمّام التحكم</text>
+
+          <!-- الدورق المخروطي بالأسفل -->
+          <polygon points="242,185 278,185 295,235 225,235" fill="#f8fafc" stroke="#0f4c5c" stroke-width="3"/>
+          <polygon id="collectedWater" points="227,225 293,225 295,235 225,235" fill="#38bdf8" opacity="0"/>
+          <text x="360" y="218" font-size="12" fill="#0f4c5c" font-weight="bold">دورق مخروطي (يستقبل الماء أولاً)</text>
+        </svg>
+      </div>
+
+      <div>
+        <button class="action-btn" onclick="runFunnelStep(1)">1. رجّ القمع وتركه ليستقر</button>
+        <button class="action-btn" onclick="runFunnelStep(2)">2. فتح الصمّام لإنزال الماء</button>
+        <button class="action-btn secondary-btn" onclick="runFunnelStep(0)">إعادة التجربة</button>
+      </div>
+
+      <div id="funnelObs" class="sim-observation">
+        <strong>الملاحظة العلمية:</strong> عند رجّ الزيت والماء وترك القمع فترة، لا يمتزجان وينفصلان إلى طبقتين؛ يطفو الزيت في الأعلى ويستقر الماء في الأسفل.
+        <div style="margin-top:8px; color:#1e293b; font-weight:600;">
+          • <strong>أي السائلين ينزل أولاً؟</strong> ينزل <strong>الماء</strong> أولاً؛ لأن كثافته أكبر من كثافة الزيت ويوجد في الطبقة السفلية.<br>
+          • <strong>الخاصية المعتمدة:</strong> سوائل لا يذيب بعضها بعضاً (واختلاف الكثافة).<br>
+          • <strong>تعريف قمع الفصل:</strong> أداة تشبه القمع المخروطي مزودة بصمام، تُستخدم لفصل المواد السائلة غير الممتزجة فيما بينها مثل الزيت والماء.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; text-align:left;">
+      <button class="action-btn" onclick="markStep('step2'); openTabByIndex(2)">أنهيت المختبر ← انتقل للأخطاء الشائعة</button>
+    </div>
+  </section>
+
+  <!-- المحطة الثالثة: الأخطاء الشائعة -->
+  <section id="tab3" class="tab-section">
+    <h2 class="section-title">🚨 المحطة الثالثة: اكتشاف الأخطاء الشائعة وتصحيحها</h2>
+    <p style="font-weight:600;">اقرأ كل خطأ يقع فيه الطلبة، فكّر في السبب العلمي، ثم اضغط على زر <strong>اكتشف التصحيح</strong>:</p>
+
+    <div class="misconception-card">
+      <div class="wrong">❌ الخطأ (1): محاولة فصل الملح أو السكر الذائب في الماء باستخدام ورق الترشيح.</div>
+      <button class="reveal-btn" onclick="toggleCorrection('corr1')">اكتشف التصحيح العلمي</button>
+      <div class="correction-box" id="corr1">
+        ✅ التصحيح: الملح والسكر مواد ذائبة في الماء ودقائقها صغيرة جداً تمر عبر مسام ورق الترشيح؛ لذلك نستخدم <strong>التبخير</strong> (للحصول على الملح) أو <strong>التقطير</strong> (للحصول على الماء النقي والملح).
+      </div>
+    </div>
+
+    <div class="misconception-card">
+      <div class="wrong">❌ الخطأ (2): الاعتقاد بأن التبخير والتقطير هما نفس العملية دون فرق.</div>
+      <button class="reveal-btn" onclick="toggleCorrection('corr2')">اكتشف التصحيح العلمي</button>
+      <div class="correction-box" id="corr2">
+        ✅ التصحيح: في <strong>التبخير</strong> يتصاعد بخار الماء إلى الهواء ونحصل على المادة الصلبة الذائبة فقط، أما في <strong>التقطير</strong> فنُبرّد البخار في <strong>المكثّف</strong> ليتكاثف ونحصل على السائل النقي (الماء المقطر) أيضاً.
+      </div>
+    </div>
+
+    <div class="misconception-card">
+      <div class="wrong">❌ الخطأ (3): استخدام ورق الترشيح لفصل الزيت عن الماء.</div>
+      <button class="reveal-btn" onclick="toggleCorrection('corr3')">اكتشف التصحيح العلمي</button>
+      <div class="correction-box" id="corr3">
+        ✅ التصحيح: الزيت والماء كلاهما سائل يمر عبر ورق الترشيح؛ ولأنهما سائلان لا يمتزجان، نستخدم <strong>قمع الفصل</strong>.
+      </div>
+    </div>
+
+    <div class="misconception-card">
+      <div class="wrong">❌ الخطأ (4): استخدام المغناطيس لفصل النحاس أو الألمنيوم عن الرمل.</div>
+      <button class="reveal-btn" onclick="toggleCorrection('corr4')">اكتشف التصحيح العلمي</button>
+      <div class="correction-box" id="corr4">
+        ✅ التصحيح: المغناطيس يجذب مواد محددة مثل <strong>الحديد</strong>، ولا يجذب النحاس أو الألمنيوم.
+      </div>
+    </div>
+
+    <div style="margin-top:20px; text-align:left;">
+      <button class="action-btn" onclick="markStep('step3'); openTabByIndex(3)">أنهيت الأخطاء الشائعة ← انتقل لنحو فلسطين نظيفة وأختبر نفسي</button>
+    </div>
+  </section>
+
+  <!-- المحطة الرابعة: نشاط (7) نحو فلسطين نظيفة + مخطط أختبر نفسي (صفحة 50) -->
+  <section id="tab4" class="tab-section">
+    <h2 class="section-title">🇵🇸 المحطة الرابعة: نشاط (7) نحو فلسطين نظيفة &amp; مخطط أختبر نفسي</h2>
+
+    <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:16px; margin-bottom:22px;">
+      <h3 style="color:#15803d; margin-top:0;">♻️ نشاط (7): نحو فلسطين نظيفة (تطبيق طرائق الفصل في البيئة)</h3>
+      <p>إلقاء النفايات في الشوارع والساحات العامة ظاهرة سلبية تضر بالبيئة والصحة. كيف نستفيد من طرائق فصل المخاليط في معالجة مشكلة النفايات؟</p>
+      <ul style="font-weight:600; color:#1e293b;">
+        <li><strong>الفرز من المصدر (تخصيص حاويات):</strong> فصل الورق، والزجاج، والبلاستيك، والمواد العضوية لتسهيل <strong>إعادة التدوير</strong>.</li>
+        <li><strong>استخدام المغناطيس في مصانع الفرز:</strong> لسحب العلب المعدنية الحديدية من بين النفايات الصلبة بسرعة.</li>
+        <li><strong>الغربلة والطفو:</strong> لفصل النفايات حسب الحجم أو الكثافة لإعادة تصنيعها وتقليل التلوث في بلداتنا ومدننا الفلسطينية.</li>
+      </ul>
+    </div>
+
+    <h3 style="color:var(--primary);">📋 أُكمل المخطط الآتي (أختبر نفسي - صفحة 50):</h3>
+    <p style="font-weight:600; color:#475569;">اختر الأداة أو الخاصية والمثال المناسب لإكمال مخطط الكتاب المدرسي، ثم اضغط على <strong>تحقق من المخطط</strong>:</p>
+
+    <div style="overflow-x:auto;">
+      <table class="quiz-table" id="chartTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>طريقة / أداة الفصل</th>
+            <th>الخاصية المميزة</th>
+            <th>مثال من الحياة اليومية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>الغربال</strong></td>
+            <td>اختلاف حجم الدقائق</td>
+            <td>
+              <select class="table-select" data-ans="الطحين والنخالة">
+                <option value="">-- اختر مثالاً --</option>
+                <option value="الطحين والنخالة">الطحين والنخالة</option>
+                <option value="الزيت والماء">الزيت والماء</option>
+                <option value="الماء والملح">الماء والملح</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>اليد</strong></td>
+            <td>اختلاف حجم وشكل ولون الدقائق</td>
+            <td>
+              <select class="table-select" data-ans="تنقية العدس من الحصى">
+                <option value="">-- اختر مثالاً --</option>
+                <option value="تنقية العدس من الحصى">تنقية العدس من الحصى</option>
+                <option value="برادة الحديد والرمل">برادة الحديد والرمل</option>
+                <option value="الماء المقطر">الماء المقطر</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>
+              <select class="table-select" data-ans="المغناطيس">
+                <option value="">-- أكمل الأداة --</option>
+                <option value="المغناطيس">المغناطيس</option>
+                <option value="قمع الفصل">قمع الفصل</option>
+                <option value="التبخير">التبخير</option>
+              </select>
+            </td>
+            <td>جذب المغناطيس</td>
+            <td>
+              <select class="table-select" data-ans="برادة الحديد والرمل">
+                <option value="">-- اختر مثالاً --</option>
+                <option value="برادة الحديد والرمل">برادة الحديد والرمل</option>
+                <option value="الطحين والنخالة">الطحين والنخالة</option>
+                <option value="الزيت والماء">الزيت والماء</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>الترويق</strong></td>
+            <td>الترسيب</td>
+            <td>
+              <select class="table-select" data-ans="الطين المترسب والماء">
+                <option value="">-- اختر مثالاً --</option>
+                <option value="الطين المترسب والماء">الطين المترسب والماء</option>
+                <option value="الزيت والماء">الزيت والماء</option>
+                <option value="تنقية العدس من الحصى">تنقية العدس من الحصى</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>الترشيح</strong></td>
+            <td>
+              <select class="table-select" data-ans="اختلاف حجم الدقائق وعدم الذوبان">
+                <option value="">-- أكمل الخاصية --</option>
+                <option value="اختلاف حجم الدقائق وعدم الذوبان">اختلاف حجم الدقائق وعدم الذوبان</option>
+                <option value="التبخر ثم التكاثف">التبخر ثم التكاثف</option>
+                <option value="جذب المغناطيس">جذب المغناطيس</option>
+              </select>
+            </td>
+            <td>
+              <select class="table-select" data-ans="الرمل غير الذائب والماء">
+                <option value="">-- اختر مثالاً --</option>
+                <option value="الرمل غير الذائب والماء">الرمل غير الذائب والماء</option>
+                <option value="استخراج الملح من الماء">استخراج الملح من الماء</option>
+                <option value="برادة الحديد والرمل">برادة الحديد والرمل</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>
+              <select class="table-select" data-ans="التبخير">
+                <option value="">-- أكمل الطريقة --</option>
+                <option value="التبخير">التبخير</option>
+                <option value="الغربال">الغربال</option>
+                <option value="الترويق">الترويق</option>
+              </select>
+            </td>
+            <td>التبخّر</td>
+            <td>
+              <select class="table-select" data-ans="استخراج الملح من الماء المالح">
+                <option value="">-- اختر مثالاً --</option>
+                <option value="استخراج الملح من الماء المالح">استخراج الملح من الماء المالح</option>
+                <option value="الزيت والماء">الزيت والماء</option>
+                <option value="تنقية العدس من الحصى">تنقية العدس من الحصى</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><strong>التقطير</strong></td>
+            <td>التبخّر ثم التكاثف</td>
+            <td>
+              <select class="table-select" data-ans="الحصول على ماء نقي من ماء مالح">
+                <option value="">-- اختر مثالاً --</option>
+                <option value="الحصول على ماء نقي من ماء مالح">الحصول على ماء نقي من ماء مالح</option>
+                <option value="الطحين والنخالة">الطحين والنخالة</option>
+                <option value="برادة الحديد والرمل">برادة الحديد والرمل</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><strong>قمع الفصل</strong></td>
+            <td>سوائل لا يذيب بعضها بعضاً</td>
+            <td>
+              <select class="table-select" data-ans="الزيت والماء">
+                <option value="">-- اختر مثالاً --</option>
+                <option value="الزيت والماء">الزيت والماء</option>
+                <option value="استخراج الملح من الماء المالح">استخراج الملح من الماء المالح</option>
+                <option value="الرمل غير الذائب والماء">الرمل غير الذائب والماء</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:14px;">
+      <button class="action-btn" onclick="checkChart()">تحقق من إجابات المخطط</button>
+      <span id="chartFeedback" style="font-weight:800; margin-right:12px;"></span>
+    </div>
+
+    <div style="margin-top:20px; text-align:left;">
+      <button class="action-btn secondary-btn" onclick="markStep('step4'); openTabByIndex(4)">أنهيت المخطط ← انتقل للاختبار الذاتي الشامل</button>
+    </div>
+  </section>
+
+  <!-- المحطة الخامسة: الاختبار الذاتي مع التصحيح الفوري وسجل التقدير -->
+  <section id="tab5" class="tab-section">
+    <h2 class="section-title">🏆 المحطة الخامسة: الاختبار الذاتي الشامل (تصحيح فوري)</h2>
+    <p style="font-weight:600; color:#475569;">أجب عن جميع الأسئلة العشرة بدقة، ثم اضغط على زر <strong>تصحيح الاختبار وإظهار النتيجة</strong>:</p>
+
+    <div id="quizContainer"></div>
+
+    <div style="margin-top:20px; text-align:center;">
+      <button class="action-btn" style="font-size:1.1rem; padding:12px 30px;" onclick="gradeQuiz()">✅ تصحيح الاختبار وإظهار النتيجة</button>
+      <button class="action-btn secondary-btn" onclick="resetQuiz()">🔄 إعادة المحاولة</button>
+    </div>
+
+    <div id="resultCard" class="result-card">
+      <h3 style="margin-top:0; color:var(--primary);">بطاقة إتقان درس: طرائق فصل المواد</h3>
+      <p style="font-size:1.05rem; font-weight:700;">الطالب: <span id="resStudentName">---</span> | الشعبة: <span id="resStudentSection">---</span></p>
+      <div style="font-size:1.8rem; font-weight:900; color:var(--primary);" id="resScoreText">0 / 100</div>
+      <div id="resGradeBadge" class="grade-pill">---</div>
+      <p id="resRemedialPlan" style="font-weight:700; max-width:650px; margin:10px auto; color:#334155;"></p>
+      <button class="action-btn secondary-btn" onclick="window.print()">🖨️ طباعة بطاقة النتيجة</button>
+    </div>
+  </section>
+
+  <!-- أزرار العودة وقناة النادي العلمي -->
+  <div class="footer-links">
+    <div>
+      <button class="action-btn secondary-btn" style="margin:0;" onclick="openTabByIndex(0)">🏠 العودة للصفحة الرئيسة</button>
+    </div>
+    <div style="font-weight:700; color:var(--primary);">
+      إعداد: المعلم أ. أمين عبدالرازق أبوطلال • DZTech
+    </div>
+    <div>
+      <a class="whatsapp-btn" href="https://whatsapp.com/channel/0029Vb9Rgz8Bfxo6P7KhQr3l" target="_blank" rel="noopener">📢 قناة النادي العلمي على الواتساب</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="keffiyeh-bar"></div>
+
+<script>
+  // التاريخ الحالي
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString('ar-EG');
+
+  // أسئلة الاختبار الذاتي الشامل
+  const questions = [
+    {
+      q: "1. العملية التي يتبخر فيها السائل من المحلول ثم يبرد في المكثف ليتكاثف ونحصل على سائل نقي هي:",
+      options: ["الترشيح", "التقطير", "الترويق", "الغربلة"],
+      answer: 1,
+      explanation: "التقطير يعتمد على التبخر ثم التكاثف للحصول على سائل نقي مثل الماء المقطر."
+    },
+    {
+      q: "2. الأداة المستخدمة لفصل سائلين لا يذيب بعضهما بعضاً مثل الزيت والماء هي:",
+      options: ["قمع الفصل", "الغربال", "ورق الترشيح", "المغناطيس"],
+      answer: 0,
+      explanation: "قمع الفصل يفصل السوائل غير الممتزجة اعتماداً على اختلاف الكثافة."
+    },
+    {
+      q: "3. عند فتح صمام قمع الفصل المحتوي على زيت زيتون وماء، أي السائلين ينزل أولاً؟",
+      options: ["الزيت لأنه أخف", "الماء لأنه أكبر كثافة ويوجد في الأسفل", "ينزلان معاً", "لا ينزل أي منهما"],
+      answer: 1,
+      explanation: "كثافة الماء أكبر من كثافة الزيت فيستقر في الأسفل وينزل أولاً."
+    },
+    {
+      q: "4. الجزء في جهاز التقطير الحديث الذي يعمل على تبريد بخار الماء وتحويله إلى سائل هو:",
+      options: ["موقد بنسن", "المكثّف", "الغربال", "قمع الفصل"],
+      answer: 1,
+      explanation: "المكثّف يُبرّد البخار بواسطة الماء البارد ليتكاثف ويتجمع في دورق التجميع."
+    },
+    {
+      q: "5. العالم الكيميائي المسلم الذي وردت مخطوطته لأداة التقطير القديمة (الإنبيق) في الكتاب المدرسي هو:",
+      options: ["ابن الهيثم", "جابر بن حيان", "الرازي", "ابن سينا"],
+      answer: 1,
+      explanation: "وردت مخطوطة العالم جابر بن حيان في نشاط (5) التقطير صفحة 45."
+    },
+    {
+      q: "6. تُعد دورة الماء في الطبيعة مثالاً حياً على عملية:",
+      options: ["الجذب المغناطيسي", "التقطير (تبخر ثم تكاثف)", "الغربلة", "الالتقاط باليد"],
+      answer: 1,
+      explanation: "يتبخر ماء البحار بحرارة الشمس ثم يتكاثف في الغيوم ويهطل مطراً عذباً."
+    },
+    {
+      q: "7. لفصل برادة الحديد عن الرمل نعتمد على خاصية:",
+      options: ["الذائبية", "الجذب المغناطيسي", "التبخر", "الكثافة"],
+      answer: 1,
+      explanation: "ينجذب الحديد نحو المغناطيس بينما لا ينجذب الرمل."
+    },
+    {
+      q: "8. الطريقة الأنسب للحصول على الملح الصلب فقط من محلول ماء وملح دون الحاجة لجمع الماء هي:",
+      options: ["التبخير", "الترشيح", "الترويق", "الغربال"],
+      answer: 0,
+      explanation: "بالتبخير يتبخر الماء ويبقى الملح الصلب في الوعاء."
+    },
+    {
+      q: "9. لماذا لا يصلح ورق الترشيح لفصل السكر الذائب في الماء؟",
+      options: ["لأن السكر ينجذب للمغناطيس", "لأن دقائق السكر الذائبة صغيرة جداً تمر عبر مسام ورق الترشيح", "لأن السكر يطفو فوق الماء", "لأن ورق الترشيح يذوب في الماء"],
+      answer: 1,
+      explanation: "المواد الذائبة تمر مع السائل عبر مسام ورق الترشيح ولا تُحتجز فوقه."
+    },
+    {
+      q: "10. في نشاط (نحو فلسطين نظيفة)، كيف نطبق طرائق فصل المواد للتقليل من مشكلة النفايات؟",
+      options: ["حرق جميع النفايات معاً", "فرز النفايات في حاويات (ورق، زجاج، بلاستيك) واستخدام المغناطيس للمعادن لإعادة تدويرها", "إلقاء النفايات في الأودية", "خلط النفايات بالماء"],
+      answer: 1,
+      explanation: "فرز النفايات حسب نوعها وخصائصها يتيح إعادة تدويرها وحماية البيئة."
+    }
+  ];
+
+  // بناء واجهة الأسئلة فارغة
+  const quizContainer = document.getElementById('quizContainer');
+  questions.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'question-item';
+    let optsHtml = item.options.map((opt, oIdx) => `
+      <label class="option-label">
+        <input type="radio" name="q${idx}" value="${oIdx}"> ${opt}
+      </label>
+    `).join('');
+    div.innerHTML = `
+      <h4>${item.q}</h4>
+      ${optsHtml}
+      <div class="q-feedback" id="qfb${idx}"></div>
+    `;
+    quizContainer.appendChild(div);
+  });
+
+  // إدارة التبويبات ومؤشر التقدم
+  const stepsDone = { step1: false, step2: false, step3: false, step4: false, step5: false };
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openTabByIndex(index) {
+    const btns = document.querySelectorAll('.tab-btn');
+    const tabs = ['tab1', 'tab2', 'tab3', 'tab4', 'tab5'];
+    openTab(tabs[index], btns[index]);
+  }
+
+  function markStep(stepKey) {
+    stepsDone[stepKey] = true;
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = Object.keys(stepsDone).length;
+    const completed = Object.values(stepsDone).filter(Boolean).length;
+    const pct = Math.round((completed / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = pct + '%';
+  }
+
+  // التبديل بين الأنشطة الستة في المختبر الافتراضي
+  function switchSim(num) {
+    for (let i = 1; i <= 6; i++) {
+      document.getElementById('simBox' + i).style.display = (i === num) ? 'block' : 'none';
+      document.getElementById('btnSim' + i).classList.toggle('selected', i === num);
+    }
+  }
+
+  // محاكاة نشاط 1: الغربال والالتقاط باليد
+  function runSim1(step) {
+    const fineTop = document.getElementById('fineParticlesTop');
+    const fineBottom = document.getElementById('fineParticlesBottom');
+    const coarse = document.getElementById('coarseParticles');
+    const obs = document.getElementById('obs1');
+
+    if (step === 0) {
+      fineTop.setAttribute('opacity', '1');
+      fineBottom.setAttribute('opacity', '0');
+      coarse.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " تمت إعادة المخلوط فوق الغربال.";
+    } else if (step === 1) {
+      fineTop.setAttribute('opacity', '0');
+      fineBottom.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " عند هزّ الغربال، مرّت الدقائق الصغيرة إلى الوعاء السفلي وبقيت الدقائق الكبيرة فوق الغربال!";
+      markStep('step2');
+    } else if (step === 2) {
+      coarse.setAttribute('opacity', '0.15');
+      obs.firstElementChild.nextSibling.textContent = " تم التقاط الشوائب والحصى الكبيرة باليد بنجاح اعتماداً على كبر حجمها واختلاف شكلها!";
+      markStep('step2');
+    }
+  }
+
+  // محاكاة نشاط 2: المغناطيس
+  function runSim2(step) {
+    const ironSand = document.getElementById('ironInSand');
+    const ironMag = document.getElementById('ironOnMagnet');
+    const obs = document.getElementById('obs2');
+
+    if (step === 0) {
+      ironSand.setAttribute('opacity', '1');
+      ironMag.setAttribute('opacity', '0');
+      obs.firstElementChild.nextSibling.textContent = " تمت إعادة برادة الحديد إلى الرمل.";
+    } else if (step === 1) {
+      ironSand.setAttribute('opacity', '0');
+      ironMag.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " انجذبت جميع برادة الحديد نحو قطبي المغناطيس وبقي الرمل نقياً في الطبق!";
+      markStep('step2');
+    }
+  }
+
+  // محاكاة نشاط 3: الترويق والترشيح
+  function runSim3(step) {
+    const muddy = document.getElementById('muddyWater');
+    const settled = document.getElementById('settledMud');
+    const residue = document.getElementById('filterResidue');
+    const filtrate = document.getElementById('filtrateWater');
+    const obs = document.getElementById('obs3');
+
+    if (step === 0) {
+      muddy.setAttribute('fill', '#a8a29e');
+      settled.setAttribute('opacity', '0');
+      residue.setAttribute('opacity', '0');
+      filtrate.setAttribute('opacity', '0');
+      obs.firstElementChild.nextSibling.textContent = " تمت إعادة الكأس العكر إلى وضعه الابتدائي.";
+    } else if (step === 1) {
+      muddy.setAttribute('fill', '#bae6fd');
+      settled.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " بالترويق: ترسبت دقائق الطين الثقيلة في القاع وظهر الماء الرائق في الأعلى!";
+      markStep('step2');
+    } else if (step === 2) {
+      residue.setAttribute('opacity', '1');
+      filtrate.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " بالترشيح: احتُجز الرمل فوق ورق الترشيح ونزل الماء الصافي (الرشاحة) إلى الكأس!";
+      markStep('step2');
+    }
+  }
+
+  // محاكاة نشاط 4: التبخير
+  function runSim4(step) {
+    const flame = document.getElementById('evapFlame');
+    const pool = document.getElementById('saltWaterPool');
+    const crystals = document.getElementById('saltCrystals');
+    const steam = document.getElementById('evapSteam');
+    const obs = document.getElementById('obs4');
+
+    if (step === 0) {
+      flame.setAttribute('fill', '#cbd5e1');
+      pool.setAttribute('opacity', '1');
+      crystals.setAttribute('opacity', '0');
+      steam.setAttribute('opacity', '0');
+      obs.firstElementChild.nextSibling.textContent = " تمت إعادة المحلول الملحي إلى الوعاء.";
+    } else if (step === 1) {
+      flame.setAttribute('fill', '#f97316');
+      pool.setAttribute('opacity', '0.15');
+      crystals.setAttribute('opacity', '1');
+      steam.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " تبخّر الماء كلياً بالحرارة وتبقت بلورات الملح الصلبة في الوعاء!";
+      markStep('step2');
+    }
+  }
+
+  // محاكاة نشاط 5: التقطير
+  function runDistillStep(step) {
+    const flame = document.getElementById('flameShape');
+    const vapor = document.getElementById('vaporGroup');
+    const distWater = document.getElementById('distilledWater');
+    const obs = document.getElementById('distillObs');
+
+    if (step === 0) {
+      flame.setAttribute('fill', '#cbd5e1');
+      vapor.setAttribute('opacity', '0');
+      distWater.setAttribute('opacity', '0');
+      obs.firstElementChild.nextSibling.textContent = " تمت إعادة جهاز التقطير إلى الوضع الابتدائي.";
+    } else if (step === 1) {
+      flame.setAttribute('fill', '#f97316');
+      vapor.setAttribute('opacity', '0.6');
+      obs.firstElementChild.nextSibling.textContent = " عند تسخين الماء المالح في دورق التقطير، يغلي الماء ويتبخر تاركاً الملح في الدورق.";
+    } else if (step === 2) {
+      flame.setAttribute('fill', '#f97316');
+      vapor.setAttribute('opacity', '1');
+      distWater.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " يمر بخار الماء داخل المكثّف البارد فيتكاثف إلى قطرات ماء مقطر نقي تتجمع في دورق التجميع!";
+      markStep('step2');
+    }
+  }
+
+  // محاكاة نشاط 6: قمع الفصل
+  function runFunnelStep(step) {
+    const waterLayer = document.getElementById('waterLayer');
+    const collectedWater = document.getElementById('collectedWater');
+    const valveKnob = document.getElementById('valveKnob');
+    const obs = document.getElementById('funnelObs');
+
+    if (step === 0) {
+      waterLayer.setAttribute('opacity', '1');
+      collectedWater.setAttribute('opacity', '0');
+      valveKnob.setAttribute('fill', '#e36414');
+      obs.firstElementChild.nextSibling.textContent = " تمت إعادة القمع إلى حالته الأصلية (الزيت في الأعلى والماء في الأسفل).";
+    } else if (step === 1) {
+      waterLayer.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " بعد الرجّ وترك القمع فترة، انفصل الخليط تماماً: طفا الزيت في الأعلى واستقر الماء في الأسفل.";
+    } else if (step === 2) {
+      valveKnob.setAttribute('fill', '#16a34a');
+      waterLayer.setAttribute('opacity', '0.15');
+      collectedWater.setAttribute('opacity', '1');
+      obs.firstElementChild.nextSibling.textContent = " عند فتح الصمّام، نزل الماء أولاً إلى الدورق المخروطي ثم أُغلق الصمّام وبقي الزيت داخل قمع الفصل!";
+      markStep('step2');
+    }
+  }
+
+  // كشف تصحيح الأخطاء الشائعة
+  function toggleCorrection(id) {
+    const box = document.getElementById(id);
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    markStep('step3');
+  }
+
+  // التحقق من مخطط أختبر نفسي (صفحة 50)
+  function checkChart() {
+    const selects = document.querySelectorAll('#chartTable select');
+    let correct = 0;
+    selects.forEach(sel => {
+      if (sel.value === sel.dataset.ans) {
+        sel.style.borderColor = '#15803d';
+        sel.style.backgroundColor = '#dcfce7';
+        correct++;
+      } else {
+        sel.style.borderColor = '#b91c1c';
+        sel.style.backgroundColor = '#fee2e2';
+      }
+    });
+    const fb = document.getElementById('chartFeedback');
+    fb.textContent = `أجبت بشكل صحيح على ${correct} من أصل ${selects.length} خانات في المخطط.`;
+    fb.style.color = correct === selects.length ? '#15803d' : '#b91c1c';
+    if (correct >= 8) markStep('step4');
+  }
+
+  // تصحيح الاختبار الذاتي وفق سلم التقدير المعتمد
+  function gradeQuiz() {
+    let score = 0;
+    questions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const fb = document.getElementById(`qfb${idx}`);
+      fb.style.display = 'block';
+      if (selected && parseInt(selected.value) === item.answer) {
+        score += 10;
+        fb.style.backgroundColor = '#dcfce7';
+        fb.style.color = '#15803d';
+        fb.textContent = `✅ إجابة صحيحة! ${item.explanation}`;
+      } else {
+        fb.style.backgroundColor = '#fee2e2';
+        fb.style.color = '#b91c1c';
+        fb.textContent = `❌ إجابة غير صحيحة. الصواب: (${item.options[item.answer]}) — ${item.explanation}`;
+      }
+    });
+
+    markStep('step5');
+
+    const nameVal = document.getElementById('studentName').value.trim() || "طالب الصف الخامس";
+    const secVal = document.getElementById('studentSection').value.trim() || "---";
+    document.getElementById('resStudentName').textContent = nameVal;
+    document.getElementById('resStudentSection').textContent = secVal;
+    document.getElementById('resScoreText').textContent = `${score} / 100`;
+
+    const badge = document.getElementById('resGradeBadge');
+    const plan = document.getElementById('resRemedialPlan');
+
+    // سلم التقدير المعتمد
+    if (score < 50) {
+      badge.textContent = "التقدير: ضعيف";
+      badge.style.backgroundColor = "#b91c1c";
+      plan.textContent = "خطة المعالجة: أعد قراءة بطاقات المحطة الأولى وجرّب المختبر الافتراضي الشامل مرة أخرى قبل إعادة الاختبار.";
+    } else if (score < 60) {
+      badge.textContent = "التقدير: متوسط";
+      badge.style.backgroundColor = "#d97706";
+      plan.textContent = "خطة الدعم: راجع الفرق بين التبخير والتقطير، وراجع محطة الأخطاء الشائعة لتعزيز الفهم.";
+    } else if (score < 70) {
+      badge.textContent = "التقدير: مقبول";
+      badge.style.backgroundColor = "#ca8a04";
+      plan.textContent = "خطة التحسين: أداء مقبول؛ ركّز على الخاصية المميزة لكل أداة فصل في مخطط (أختبر نفسي).";
+    } else if (score < 80) {
+      badge.textContent = "التقدير: جيد";
+      badge.style.backgroundColor = "#0284c7";
+      plan.textContent = "أداء جيد! راجع الأسئلة التي أخطأت فيها لتصل إلى مستوى التميز.";
+    } else if (score < 90) {
+      badge.textContent = "التقدير: جيد جداً";
+      badge.style.backgroundColor = "#0d9488";
+      plan.textContent = "أداء رائع جداً! لديك فهم متين لطرائق فصل المواد وتطبيقاتها البيئية.";
+    } else {
+      badge.textContent = "التقدير: ممتاز";
+      badge.style.backgroundColor = "#15803d";
+      plan.textContent = "مبارك تفوقك! أتقنت جميع مهارات درس طرائق فصل المواد بنجاح تام.";
+    }
+
+    const resCard = document.getElementById('resultCard');
+    resCard.style.display = 'block';
+    resCard.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function resetQuiz() {
+    document.querySelectorAll('#quizContainer input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.q-feedback').forEach(f => f.style.display = 'none');
+    document.getElementById('resultCard').style.display = 'none';
+  }
+
+  // حفظ واسترجاع اسم الطالب محلياً دون تعبئة مسبقة افتراضية
+  function saveProgress() {
+    localStorage.setItem('mql_g5_name', document.getElementById('studentName').value);
+    localStorage.setItem('mql_g5_sec', document.getElementById('studentSection').value);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedName = localStorage.getItem('mql_g5_name');
+    const savedSec = localStorage.getItem('mql_g5_sec');
+    if (savedName) document.getElementById('studentName').value = savedName;
+    if (savedSec) document.getElementById('studentSection').value = savedSec;
+  });
+</script>
+</body>
+</html>
